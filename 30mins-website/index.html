@@ -1,0 +1,2311 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#55215f" />
+    <meta
+      name="description"
+      content="30Mins Express Clinic — informasi layanan dan booking kunjungan di Kota Baru Parahyangan dan Tebet, Jakarta Selatan."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="30Mins Express Clinic | Layanan & Booking"
+    />
+    <meta
+      property="og:description"
+      content="Temukan lokasi klinik dan booking kunjungan Anda bersama 30Mins Express Clinic."
+    />
+    <meta property="og:image" content="asset/IMG_8140.PNG" />
+    <title>30Mins Express Clinic | Layanan & Booking</title>
+    <link rel="icon" type="image/png" href="asset/IMG_8140.PNG" />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --plum: #55215f;
+        --plum-dark: #391544;
+        --purple: #793b83;
+        --pink: #d82c91;
+        --rose: #fff0f8;
+        --ink: #292431;
+        --muted: #716b77;
+        --line: #eee8f0;
+        --paper: #fff;
+        --soft: #faf7fb;
+        --mint: #e9f7f1;
+        --shadow: 0 18px 55px rgba(58, 28, 67, 0.09);
+        --radius: 22px;
+        --content: 1160px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 92px;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: "DM Sans", sans-serif;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid #ef8fc6;
+        outline-offset: 3px;
+      }
+      .container {
+        width: min(var(--content), calc(100% - 40px));
+        margin-inline: auto;
+      }
+      .section {
+        padding: 92px 0;
+        scroll-margin-top: 75px;
+      }
+      .section--soft {
+        background: var(--soft);
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--pink);
+        font-size: 0.77rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 22px;
+        height: 2px;
+        background: currentColor;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Manrope", sans-serif;
+        line-height: 1.18;
+        letter-spacing: -0.035em;
+      }
+      h2 {
+        margin-bottom: 14px;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+      }
+      .section-heading {
+        max-width: 700px;
+        margin: 0 0 38px;
+        text-align: left;
+      }
+      .section-heading .eyebrow {
+        justify-content: flex-start;
+      }
+      .section-heading p {
+        max-width: 560px;
+        margin: 0;
+        color: var(--muted);
+      }
+      .btn {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 21px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        background: var(--pink);
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .btn:hover {
+        background: #bd197c;
+        box-shadow: 0 9px 22px #d82c9138;
+        transform: translateY(-2px);
+      }
+      .btn--outline {
+        border-color: #e7d8ea;
+        background: #fff;
+        color: var(--plum);
+      }
+      .btn--outline:hover {
+        background: var(--rose);
+        box-shadow: none;
+      }
+      .btn--white {
+        background: #fff;
+        color: var(--plum);
+      }
+      .btn--white:hover {
+        background: var(--rose);
+      }
+      .text-link {
+        color: var(--plum);
+        font-weight: 700;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+      }
+
+      /* Header */
+      .topline {
+        background: var(--plum-dark);
+        color: #f7eaf6;
+        font-size: 0.78rem;
+      }
+      .topline .container {
+        display: flex;
+        min-height: 34px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .topline-note {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .topline-note svg {
+        color: #f78bc6;
+      }
+      .topline a {
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .topline a:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .site-header {
+        position: sticky;
+        z-index: 20;
+        top: 0;
+        border-bottom: 1px solid rgba(238, 232, 240, 0.82);
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(14px);
+      }
+      .nav-wrap {
+        display: flex;
+        min-height: 78px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .brand {
+        display: inline-flex;
+        width: 144px;
+        height: 61px;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border-radius: 13px;
+        background: var(--plum);
+      }
+      .brand img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: clamp(16px, 2.5vw, 32px);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .nav-links a {
+        position: relative;
+        color: #554f5a;
+        font-size: 0.91rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--pink);
+      }
+      .nav-links a.active::after {
+        position: absolute;
+        right: 0;
+        bottom: -8px;
+        left: 0;
+        height: 2px;
+        background: var(--pink);
+        content: "";
+      }
+      .nav-cta {
+        min-height: 43px;
+        padding: 9px 17px;
+        font-size: 0.9rem;
+      }
+      .menu-toggle {
+        display: none;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: #fff;
+        color: var(--plum);
+        cursor: pointer;
+      }
+      .menu-toggle svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(56px, 7vw, 94px) 0 66px;
+        background:
+          radial-gradient(ellipse at 90% 16%, #f0dced 0, transparent 33%),
+          linear-gradient(115deg, #fff 0%, #fbf8fb 53%, #f5edf5 100%);
+      }
+      .hero::after {
+        position: absolute;
+        top: -185px;
+        right: 37%;
+        width: 420px;
+        height: 420px;
+        border: 1px solid #ead8e9;
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
+      }
+      .hero-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        align-items: center;
+        gap: clamp(32px, 6vw, 78px);
+        grid-template-columns: 1fr 0.94fr;
+      }
+      .hero .eyebrow {
+        color: var(--plum);
+      }
+      .hero h1 {
+        max-width: 650px;
+        margin: 15px 0 18px;
+        font-size: clamp(2.8rem, 5.4vw, 4.55rem);
+        font-weight: 800;
+      }
+      .hero h1 span {
+        color: var(--pink);
+      }
+      .hero-copy {
+        max-width: 535px;
+        margin-bottom: 26px;
+        color: var(--muted);
+        font-size: 1.08rem;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+      .hero-note {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-top: 26px;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      .hero-note svg {
+        flex: 0 0 auto;
+        color: var(--purple);
+      }
+      .hero-art {
+        position: relative;
+        min-height: 475px;
+        isolation: isolate;
+      }
+      .hero-photo-frame {
+        position: absolute;
+        inset: 0 18px 20px 28px;
+        overflow: hidden;
+        border-radius: 28px 28px 100px 28px;
+        background: #e7dce8;
+        box-shadow: 0 26px 65px rgba(58, 28, 67, 0.18);
+      }
+      .hero-photo-frame::after {
+        position: absolute;
+        inset: 35% 0 0;
+        background: linear-gradient(transparent, rgba(42, 18, 48, 0.54));
+        content: "";
+      }
+      .hero-photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .hero-photo-caption {
+        position: absolute;
+        z-index: 1;
+        bottom: 25px;
+        left: 25px;
+        color: #fff;
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .hero-visual-stamp {
+        position: absolute;
+        top: 29px;
+        left: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        max-width: calc(100% - 24px);
+        padding: 10px 17px 10px 10px;
+        border: 1px solid #f1e8f1;
+        border-radius: 17px;
+        background: #fff;
+        box-shadow: var(--shadow);
+      }
+      .hero-visual-stamp img {
+        width: 66px;
+        height: 50px;
+        padding: 4px;
+        border-radius: 10px;
+        background: var(--plum);
+        object-fit: contain;
+      }
+      .hero-visual-stamp strong,
+      .hero-visual-stamp small {
+        display: block;
+      }
+      .hero-visual-stamp strong {
+        color: var(--plum-dark);
+        font-family: "Manrope", sans-serif;
+        font-size: 0.82rem;
+      }
+      .hero-visual-stamp small {
+        color: var(--muted);
+        font-size: 0.75rem;
+      }
+      .hero-location-chip {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 16px 21px;
+        border: 1px solid #f1e8f1;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: var(--shadow);
+      }
+      .hero-location-chip svg {
+        width: 23px;
+        height: 23px;
+        color: var(--pink);
+      }
+      .hero-location-chip small,
+      .hero-location-chip strong {
+        display: block;
+      }
+      .hero-location-chip small {
+        color: var(--muted);
+        font-size: 0.72rem;
+      }
+      .hero-location-chip strong {
+        color: var(--plum);
+        font-size: 0.88rem;
+      }
+      .quick-strip {
+        position: relative;
+        z-index: 2;
+        border-bottom: 1px solid var(--line);
+        background: #fff;
+      }
+      .quick-strip-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .quick-item {
+        display: flex;
+        min-height: 105px;
+        align-items: center;
+        gap: 14px;
+        padding: 18px clamp(12px, 3vw, 34px);
+        border-right: 1px solid var(--line);
+      }
+      .quick-item:first-child {
+        padding-left: 0;
+      }
+      .quick-item:last-child {
+        padding-right: 0;
+        border-right: 0;
+      }
+      .quick-item-icon {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 14px;
+        background: var(--rose);
+        color: var(--plum);
+      }
+      .quick-item-icon svg {
+        width: 21px;
+        height: 21px;
+      }
+      .quick-item strong,
+      .quick-item span {
+        display: block;
+      }
+      .quick-item strong {
+        color: var(--plum-dark);
+        font-size: 0.9rem;
+      }
+      .quick-item span {
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      /* Services and pricing */
+      .card-grid {
+        display: grid;
+        gap: 18px;
+      }
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .service-card,
+      .price-card,
+      .location-card,
+      .booking-card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #fff;
+        box-shadow: 0 8px 28px rgba(58, 28, 67, 0.035);
+      }
+      .service-card {
+        position: relative;
+        min-height: 245px;
+        padding: 25px;
+        border-radius: 18px;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .service-index {
+        position: absolute;
+        top: 26px;
+        right: 25px;
+        color: #b6a2ba;
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+      .service-card:hover,
+      .price-card:hover {
+        box-shadow: var(--shadow);
+        transform: translateY(-4px);
+      }
+      .service-icon {
+        display: grid;
+        width: 54px;
+        height: 54px;
+        margin-bottom: 25px;
+        place-items: center;
+        border: 1px solid #f0deee;
+        border-radius: 17px;
+        background: linear-gradient(145deg, #fff3fa, #f3e9f4);
+        color: var(--plum);
+      }
+      .service-icon svg {
+        width: 24px;
+        height: 24px;
+      }
+      .service-card h3,
+      .price-card h3 {
+        margin-bottom: 8px;
+        font-size: 1.08rem;
+      }
+      .service-card p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .pending-label {
+        display: inline-block;
+        margin-top: 15px;
+        color: #8d5b8d;
+        font-size: 0.77rem;
+        font-weight: 700;
+      }
+      .price-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .price-card {
+        padding: 25px 21px;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .price-icon {
+        display: grid;
+        width: 43px;
+        height: 43px;
+        margin-bottom: 18px;
+        place-items: center;
+        border-radius: 14px;
+        background: #f8edf7;
+        color: var(--purple);
+        font-size: 1.2rem;
+      }
+      .price-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.91rem;
+      }
+      .price-pending {
+        margin-top: 16px;
+        color: var(--pink);
+        font-size: 0.86rem;
+        font-weight: 800;
+      }
+      .notice {
+        margin: 22px 0 0;
+        color: var(--muted);
+        font-size: 0.87rem;
+        text-align: center;
+      }
+
+      /* Locations */
+      .location-grid {
+        display: grid;
+        gap: 22px;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .location-card {
+        overflow: hidden;
+      }
+      .map-frame {
+        display: block;
+        width: 100%;
+        height: 245px;
+        border: 0;
+        background: #f3edf4;
+      }
+      .location-info {
+        padding: 23px 25px 25px;
+      }
+      .location-info h3 {
+        margin-bottom: 7px;
+        font-size: 1.24rem;
+      }
+      .location-info p {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 0.91rem;
+      }
+      .map-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+      }
+      .map-link svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      /* Booking */
+      .booking-layout {
+        display: grid;
+        align-items: start;
+        gap: 28px;
+        grid-template-columns: 1.35fr 0.65fr;
+      }
+      .booking-card {
+        padding: clamp(22px, 4vw, 38px);
+      }
+      .booking-card h3 {
+        margin-bottom: 6px;
+        font-size: 1.35rem;
+      }
+      .form-intro {
+        margin-bottom: 25px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .form-grid {
+        display: grid;
+        gap: 17px;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .field {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .field--full {
+        grid-column: 1 / -1;
+      }
+      .field label,
+      .field legend {
+        color: #45404b;
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        min-height: 48px;
+        padding: 11px 13px;
+        border: 1px solid #e6e0e8;
+        border-radius: 11px;
+        background: #fff;
+        color: var(--ink);
+        outline: none;
+        transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .field input:focus,
+      .field select:focus,
+      .field textarea:focus {
+        border-color: var(--purple);
+        box-shadow: 0 0 0 3px #793b8317;
+      }
+      .field textarea {
+        min-height: 102px;
+        resize: vertical;
+      }
+      .field input[aria-invalid="true"],
+      .field select[aria-invalid="true"] {
+        border-color: #bd335c;
+      }
+      .field-error {
+        min-height: 0;
+        color: #ae234b;
+        font-size: 0.8rem;
+      }
+      .field-error:empty {
+        display: none;
+      }
+      .location-options {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .location-choice {
+        position: relative;
+      }
+      .location-choice input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+      }
+      .location-choice label {
+        display: flex;
+        min-height: 64px;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        border: 1px solid #e6e0e8;
+        border-radius: 12px;
+        cursor: pointer;
+      }
+      .location-choice label::before {
+        width: 17px;
+        height: 17px;
+        flex: 0 0 auto;
+        border: 1px solid #c8bdcb;
+        border-radius: 50%;
+        content: "";
+      }
+      .location-choice input:checked + label {
+        border-color: var(--purple);
+        background: #fcf6fc;
+        color: var(--plum);
+      }
+      .location-choice input:checked + label::before {
+        border: 5px solid var(--purple);
+      }
+      .location-choice input:focus-visible + label {
+        outline: 3px solid #ef8fc6;
+        outline-offset: 3px;
+      }
+      .location-choice label span {
+        font-size: 0.83rem;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      .contact-panel {
+        margin: 19px 0 24px;
+        padding: 16px 17px;
+        border: 1px solid #e8d9ea;
+        border-radius: 14px;
+        background: #fcf8fc;
+      }
+      .contact-panel p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      .contact-number {
+        display: block;
+        margin: 3px 0 10px;
+        color: var(--plum);
+        font-size: 1.1rem;
+        font-weight: 800;
+        text-decoration: none;
+      }
+      .contact-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 13px;
+      }
+      .contact-actions .btn {
+        min-height: 39px;
+        padding: 8px 14px;
+        font-size: 0.84rem;
+      }
+      .contact-actions .tel-link {
+        color: var(--plum);
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .submit-row {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+      .submit-row .btn {
+        min-width: 190px;
+      }
+      .form-status {
+        margin: 0;
+        color: #206344;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+      .form-status:empty {
+        display: none;
+      }
+      .booking-aside {
+        position: sticky;
+        top: 105px;
+        padding: 28px;
+        border-radius: var(--radius);
+        background: linear-gradient(145deg, var(--plum), #74327c);
+        color: #fff;
+      }
+      .booking-aside .aside-icon {
+        display: grid;
+        width: 52px;
+        height: 52px;
+        margin-bottom: 20px;
+        place-items: center;
+        border-radius: 17px;
+        background: #ffffff20;
+      }
+      .booking-aside h3 {
+        margin-bottom: 12px;
+        font-size: 1.5rem;
+      }
+      .booking-aside p {
+        color: #f1dfef;
+        font-size: 0.93rem;
+      }
+      .aside-list {
+        display: grid;
+        gap: 13px;
+        margin: 23px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .aside-list li {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        color: #f5eaf4;
+        font-size: 0.87rem;
+      }
+      .aside-list svg {
+        flex: 0 0 auto;
+        margin-top: 2px;
+        color: #ff9dd2;
+      }
+
+      /* Gallery */
+      .gallery-grid {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .gallery-item {
+        position: relative;
+        overflow: hidden;
+        min-height: 205px;
+        padding: 0;
+        border: 0;
+        border-radius: 17px;
+        background: #eee6ef;
+        cursor: zoom-in;
+      }
+      .gallery-item:nth-child(1),
+      .gallery-item:nth-child(5) {
+        grid-row: span 2;
+      }
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        min-height: 205px;
+        object-fit: cover;
+        transition: transform 0.35s ease;
+      }
+      .gallery-item:hover img {
+        transform: scale(1.045);
+      }
+      .gallery-caption {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        padding: 30px 15px 13px;
+        background: linear-gradient(transparent, #24152db8);
+        color: #fff;
+        font-size: 0.84rem;
+        font-weight: 600;
+        text-align: left;
+      }
+      .gallery-help {
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: 0.85rem;
+        text-align: center;
+      }
+      dialog {
+        width: min(900px, calc(100% - 28px));
+        max-width: none;
+        max-height: 90vh;
+        padding: 0;
+        overflow: visible;
+        border: 0;
+        border-radius: 18px;
+        background: transparent;
+      }
+      dialog::backdrop {
+        background: #24152ddd;
+        backdrop-filter: blur(4px);
+      }
+      .lightbox-image {
+        width: 100%;
+        max-height: 82vh;
+        border-radius: 18px;
+        object-fit: contain;
+      }
+      .lightbox-close {
+        position: absolute;
+        top: -15px;
+        right: -12px;
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border: 0;
+        border-radius: 50%;
+        background: #fff;
+        color: var(--plum);
+        font-size: 1.4rem;
+        cursor: pointer;
+      }
+      .lightbox-caption {
+        margin: 9px 0 0;
+        color: #fff;
+        text-align: center;
+      }
+
+      /* Footer and floating action */
+      .site-footer {
+        padding: 58px 0 20px;
+        background: #32143b;
+        color: #f8eff8;
+      }
+      .footer-grid {
+        display: grid;
+        gap: 38px;
+        grid-template-columns: 1.3fr 0.8fr 1fr;
+      }
+      .footer-brand {
+        width: 152px;
+        height: 78px;
+        margin-bottom: 19px;
+        overflow: hidden;
+        border-radius: 13px;
+        background: #55215f;
+      }
+      .footer-brand img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .footer-about p {
+        max-width: 340px;
+        margin: 0;
+        color: #d9cbdc;
+        font-size: 0.91rem;
+      }
+      .footer-column h3 {
+        margin: 5px 0 17px;
+        font-size: 1rem;
+        letter-spacing: 0;
+      }
+      .footer-links,
+      .footer-locations {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .footer-links a,
+      .footer-locations a {
+        color: #ddcedf;
+        font-size: 0.88rem;
+        text-decoration: none;
+      }
+      .footer-links a:hover,
+      .footer-locations a:hover {
+        color: #fff;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .footer-locations strong {
+        display: block;
+        color: #fff;
+        font-size: 0.88rem;
+      }
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 43px;
+        padding-top: 19px;
+        border-top: 1px solid #ffffff20;
+        color: #cbb9ce;
+        font-size: 0.83rem;
+      }
+      .floating-wa {
+        position: fixed;
+        z-index: 15;
+        right: 22px;
+        bottom: 22px;
+        display: inline-flex;
+        min-height: 54px;
+        align-items: center;
+        gap: 9px;
+        padding: 0 19px;
+        border: 0;
+        border-radius: 999px;
+        background: #148753;
+        box-shadow: 0 10px 28px #12643e55;
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease;
+      }
+      .floating-wa:hover {
+        background: #0e7044;
+        transform: translateY(-3px);
+      }
+      .floating-wa svg {
+        width: 23px;
+        height: 23px;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.55s ease,
+          transform 0.55s ease;
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media (max-width: 920px) {
+        .nav-links {
+          gap: 15px;
+        }
+        .nav-cta {
+          padding-inline: 13px;
+        }
+        .hero-grid {
+          gap: 20px;
+        }
+        .hero-art {
+          min-height: 390px;
+        }
+        .services-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .price-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 760px) {
+        html {
+          scroll-padding-top: 76px;
+        }
+        .container {
+          width: min(var(--content), calc(100% - 34px));
+        }
+        .topline {
+          font-size: 0.72rem;
+        }
+        .topline .container {
+          min-height: 31px;
+          justify-content: center;
+        }
+        .topline a {
+          display: none;
+        }
+        .section {
+          padding: 72px 0;
+        }
+        .section-heading {
+          margin-bottom: 30px;
+        }
+        .nav-wrap {
+          min-height: 70px;
+        }
+        .brand {
+          width: 126px;
+          height: 54px;
+        }
+        .menu-toggle {
+          display: inline-flex;
+          margin-left: auto;
+        }
+        .nav-cta {
+          display: none;
+        }
+        .nav-links {
+          position: absolute;
+          top: calc(100% + 1px);
+          right: 0;
+          left: 0;
+          display: none;
+          align-items: stretch;
+          gap: 0;
+          padding: 8px 20px 16px;
+          border-bottom: 1px solid var(--line);
+          background: #fff;
+          box-shadow: 0 14px 22px #28182d0d;
+        }
+        .nav-links.is-open {
+          display: flex;
+          flex-direction: column;
+        }
+        .nav-links a {
+          display: block;
+          padding: 12px 4px;
+        }
+        .nav-links a.active::after {
+          right: auto;
+          bottom: 7px;
+          width: 28px;
+        }
+        .hero {
+          padding: 52px 0 46px;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-copy {
+          font-size: 1rem;
+        }
+        .hero-art {
+          min-height: 370px;
+          margin-top: 7px;
+        }
+        .hero-photo-frame {
+          inset: 0 12px 17px 18px;
+          border-bottom-right-radius: 76px;
+        }
+        .hero-visual-stamp {
+          top: 20px;
+        }
+        .quick-strip-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .quick-item {
+          min-height: 126px;
+          flex-direction: column;
+          justify-content: center;
+          gap: 8px;
+          padding: 12px 8px;
+          border-right: 1px solid var(--line);
+          text-align: center;
+        }
+        .quick-item strong {
+          font-size: 0.78rem;
+        }
+        .quick-item span {
+          font-size: 0.7rem;
+        }
+        .location-grid,
+        .booking-layout {
+          grid-template-columns: 1fr;
+        }
+        .booking-aside {
+          position: static;
+        }
+        .gallery-grid {
+          gap: 10px;
+        }
+        .gallery-item {
+          min-height: 160px;
+        }
+        .gallery-item img {
+          min-height: 160px;
+        }
+        .footer-grid {
+          gap: 28px;
+          grid-template-columns: 1fr 1fr;
+        }
+        .footer-about {
+          grid-column: 1 / -1;
+        }
+      }
+      @media (max-width: 480px) {
+        .section {
+          padding: 62px 0;
+        }
+        .hero h1 {
+          font-size: clamp(2.55rem, 13vw, 3.35rem);
+        }
+        .hero-actions {
+          align-items: stretch;
+          flex-direction: column;
+        }
+        .hero-actions .btn {
+          width: 100%;
+        }
+        .hero-note {
+          align-items: flex-start;
+        }
+        .hero-art {
+          min-height: 310px;
+        }
+        .hero-location-chip {
+          gap: 9px;
+          padding: 12px 14px;
+        }
+        .hero-location-chip strong {
+          font-size: 0.78rem;
+        }
+        .hero-photo-caption {
+          bottom: 20px;
+          left: 18px;
+          font-size: 0.66rem;
+        }
+        .quick-item-icon {
+          width: 38px;
+          height: 38px;
+        }
+        .services-grid,
+        .price-grid {
+          grid-template-columns: 1fr;
+        }
+        .service-card,
+        .price-card {
+          padding: 21px;
+        }
+        .location-options,
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+        .field--full {
+          grid-column: auto;
+        }
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .gallery-item:nth-child(1),
+        .gallery-item:nth-child(5) {
+          grid-row: span 1;
+        }
+        .gallery-item,
+        .gallery-item img {
+          min-height: 145px;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+        .footer-about {
+          grid-column: auto;
+        }
+        .footer-bottom {
+          flex-direction: column;
+        }
+        .floating-wa {
+          right: 14px;
+          bottom: 14px;
+          min-height: 50px;
+          padding: 0 15px;
+          font-size: 0.88rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topline">
+      <div class="container">
+        <span class="topline-note">
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          Informasi kunjungan 30Mins Express Clinic
+        </span>
+        <a href="#lokasi">Temukan lokasi <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a
+          class="brand"
+          href="#beranda"
+          aria-label="30Mins Express Clinic — beranda"
+        >
+          <img
+            src="asset/IMG_8140.PNG"
+            alt="Logo 30Mins Express Clinic"
+            width="726"
+            height="394"
+          />
+        </a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+        <nav aria-label="Navigasi utama">
+          <ul class="nav-links" id="primary-navigation">
+            <li><a href="#layanan">Layanan</a></li>
+            <li><a href="#harga">Harga</a></li>
+            <li><a href="#lokasi">Lokasi</a></li>
+            <li><a href="#booking">Booking</a></li>
+            <li><a href="#galeri">Galeri</a></li>
+          </ul>
+        </nav>
+        <a class="btn nav-cta" href="#booking"
+          >Booking Sekarang <span aria-hidden="true">→</span></a
+        >
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="beranda">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">30Mins Express Clinic · KBP &amp; Tebet</span>
+            <h1>
+              Rencanakan kunjungan. <span>Lebih praktis dari awal.</span>
+            </h1>
+            <p class="hero-copy">
+              Informasi lokasi, pilihan layanan, dan booking klinik dalam satu
+              tempat. Pilih lokasi yang sesuai untuk memulai.
+            </p>
+            <div class="hero-actions">
+              <a class="btn" href="#booking"
+                >Booking kunjungan <span aria-hidden="true">→</span></a
+              >
+              <a class="btn btn--outline" href="#layanan">Jelajahi layanan</a>
+            </div>
+            <p class="hero-note">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              Dua pilihan lokasi: Kota Baru Parahyangan dan Tebet
+            </p>
+          </div>
+          <div class="hero-art">
+            <div class="hero-photo-frame">
+              <img
+                id="hero-image"
+                alt="Visual ilustrasi suasana klinik"
+                width="960"
+                height="1080"
+                fetchpriority="high"
+              />
+              <span class="hero-photo-caption">Visual ilustrasi</span>
+            </div>
+            <div class="hero-visual-stamp">
+              <img
+                src="asset/IMG_8140.PNG"
+                alt=""
+                width="726"
+                height="394"
+              />
+              <span>
+                <strong>30Mins Express Clinic</strong>
+                <small>Lokasi &amp; booking</small>
+              </span>
+            </div>
+            <div class="hero-location-chip">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor" stroke-width="1.8"
+              >
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <span>
+                <small>Temukan kami di</small>
+                <strong>KBP · Tebet</strong>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-strip" aria-label="Informasi praktis">
+        <div class="container quick-strip-grid">
+          <div class="quick-item">
+            <span class="quick-item-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+            </span>
+            <span><strong>Dua lokasi klinik</strong><span>KBP dan Jakarta Selatan</span></span>
+          </div>
+          <div class="quick-item">
+            <span class="quick-item-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M16 3v4M8 3v4M3 10h18" />
+              </svg>
+            </span>
+            <span><strong>Atur rencana kunjungan</strong><span>Pilih tanggal dan jam</span></span>
+          </div>
+          <div class="quick-item">
+            <span class="quick-item-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.3L3 20l1.2-4.9a8.4 8.4 0 1 1 16.3-3.5Z" />
+                <path d="M8.5 8.5c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7" />
+              </svg>
+            </span>
+            <span><strong>Hubungi via WhatsApp</strong><span>Nomor sesuai lokasi pilihan</span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="layanan">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow">Layanan</span>
+            <h2>Informasi layanan</h2>
+            <p>
+              Daftar layanan akan diperbarui setelah informasi resmi tersedia.
+            </p>
+          </div>
+          <div class="card-grid services-grid" id="services-grid"></div>
+        </div>
+      </section>
+
+      <section class="section section--soft" id="harga">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow">Harga</span>
+            <h2>Informasi harga</h2>
+            <p>
+              Harga belum tersedia. Silakan hubungi tim klinik untuk informasi
+              lebih lanjut.
+            </p>
+          </div>
+          <div class="card-grid price-grid" id="prices-grid"></div>
+          <p class="notice">
+            Informasi harga akan diperbarui setelah tersedia.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="lokasi">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow">Lokasi</span>
+            <h2>Kunjungi lokasi kami</h2>
+            <p>
+              Pilih lokasi yang paling sesuai. Buka peta untuk melihat petunjuk
+              arah dan informasi tempat.
+            </p>
+          </div>
+          <div class="location-grid" id="locations-grid"></div>
+        </div>
+      </section>
+
+      <section class="section section--soft" id="booking">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow">Booking</span>
+            <h2>Rencanakan kunjungan Anda</h2>
+            <p>
+              Isi detail kunjungan. Kami akan menyiapkan ringkasan untuk dikirim
+              melalui WhatsApp.
+            </p>
+          </div>
+          <div class="booking-layout">
+            <div class="booking-card reveal">
+              <h3>Form booking</h3>
+              <p class="form-intro">
+                Kolom bertanda <span aria-hidden="true">*</span> wajib diisi.
+              </p>
+              <form id="booking-form" novalidate>
+                <div class="form-grid">
+                  <fieldset
+                    class="field field--full"
+                    style="border: 0; padding: 0; margin: 0"
+                  >
+                    <legend>
+                      Pilih Lokasi <span aria-hidden="true">*</span>
+                    </legend>
+                    <div class="location-options" id="booking-locations"></div>
+                    <span
+                      class="field-error"
+                      id="location-error"
+                      aria-live="polite"
+                    ></span>
+                  </fieldset>
+                  <div class="field">
+                    <label for="patient-name"
+                      >Nama Lengkap <span aria-hidden="true">*</span></label
+                    >
+                    <input
+                      id="patient-name"
+                      name="name"
+                      autocomplete="name"
+                      required
+                    />
+                    <span class="field-error" id="name-error"></span>
+                  </div>
+                  <div class="field">
+                    <label for="patient-phone"
+                      >Nomor WhatsApp pasien
+                      <span aria-hidden="true">*</span></label
+                    >
+                    <input
+                      id="patient-phone"
+                      name="phone"
+                      type="tel"
+                      inputmode="tel"
+                      autocomplete="tel"
+                      placeholder="Contoh: 081234567890"
+                      required
+                      aria-describedby="phone-help phone-error"
+                    />
+                    <span id="phone-help" class="field-error"
+                      >Masukkan 8–15 angka, boleh diawali +.</span
+                    >
+                    <span class="field-error" id="phone-error"></span>
+                  </div>
+                  <div class="field">
+                    <label for="visit-date"
+                      >Tanggal kunjungan
+                      <span aria-hidden="true">*</span></label
+                    >
+                    <input id="visit-date" name="date" type="date" required />
+                    <span class="field-error" id="date-error"></span>
+                  </div>
+                  <div class="field">
+                    <label for="visit-time"
+                      >Jam kunjungan <span aria-hidden="true">*</span></label
+                    >
+                    <input id="visit-time" name="time" type="time" required />
+                    <span class="field-error" id="time-error"></span>
+                  </div>
+                  <div class="field field--full">
+                    <label for="requested-service"
+                      >Layanan yang diinginkan</label
+                    >
+                    <select id="requested-service" name="service">
+                      <option value="">Pilih layanan (opsional)</option>
+                    </select>
+                  </div>
+                  <div class="field field--full">
+                    <label for="visit-notes"
+                      >Catatan/keluhan
+                      <span style="font-weight: 400">(opsional)</span></label
+                    >
+                    <textarea
+                      id="visit-notes"
+                      name="notes"
+                      placeholder="Tambahkan catatan jika diperlukan"
+                    ></textarea>
+                  </div>
+                </div>
+                <div
+                  class="contact-panel"
+                  id="contact-panel"
+                  aria-live="polite"
+                >
+                  <p id="contact-hint">
+                    Pilih lokasi untuk melihat nomor booking.
+                  </p>
+                </div>
+                <div class="submit-row">
+                  <button class="btn" type="submit">
+                    Kirim booking via WhatsApp <span aria-hidden="true">→</span>
+                  </button>
+                  <p
+                    class="form-status"
+                    id="form-status"
+                    role="status"
+                    aria-live="polite"
+                  ></p>
+                </div>
+              </form>
+            </div>
+            <aside class="booking-aside reveal">
+              <div class="aside-icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="5" width="18" height="16" rx="2" />
+                  <path d="M16 3v4M8 3v4M3 10h18m-9 4v4m-2-2h4" />
+                </svg>
+              </div>
+              <h3>Booking praktis, sesuai lokasi pilihan</h3>
+              <p>
+                Setelah memilih lokasi, Anda dapat menghubungi tim klinik atau
+                mengirim detail kunjungan melalui WhatsApp.
+              </p>
+              <ul class="aside-list">
+                <li>
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 4 4L19 6" /></svg
+                  >Pilih salah satu lokasi klinik
+                </li>
+                <li>
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 4 4L19 6" /></svg
+                  >Isi detail tanggal dan jam kunjungan
+                </li>
+                <li>
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 4 4L19 6" /></svg
+                  >Konfirmasi langsung melalui WhatsApp
+                </li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="galeri">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow">Galeri</span>
+            <h2>Galeri klinik</h2>
+            <p>
+              Foto-foto klinik akan ditambahkan di sini. Gambar saat ini hanya
+              contoh visual sementara.
+            </p>
+          </div>
+          <div class="gallery-grid" id="gallery-grid"></div>
+          <p class="gallery-help">Pilih gambar untuk melihat lebih besar.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-about">
+            <a
+              class="footer-brand"
+              href="#beranda"
+              aria-label="30Mins Express Clinic — kembali ke atas"
+            >
+              <img
+                src="asset/IMG_8140.PNG"
+                alt="Logo 30Mins Express Clinic"
+                width="726"
+                height="394"
+                loading="lazy"
+              />
+            </a>
+            <p>
+              30Mins Express Clinic. Temukan informasi lokasi dan hubungi tim
+              kami untuk merencanakan kunjungan.
+            </p>
+          </div>
+          <div class="footer-column">
+            <h3>Tautan cepat</h3>
+            <ul class="footer-links">
+              <li><a href="#layanan">Layanan</a></li>
+              <li><a href="#harga">Harga</a></li>
+              <li><a href="#lokasi">Lokasi</a></li>
+              <li><a href="#booking">Booking</a></li>
+              <li><a href="#galeri">Galeri</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Lokasi &amp; booking</h3>
+            <ul class="footer-locations" id="footer-locations"></ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 30Mins Express Clinic</span>
+          <span>Informasi layanan dan harga akan diperbarui.</span>
+        </div>
+      </div>
+    </footer>
+
+    <button
+      class="floating-wa"
+      id="floating-whatsapp"
+      type="button"
+      aria-label="Hubungi 30Mins Express Clinic melalui WhatsApp"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        aria-hidden="true"
+      >
+        <path
+          d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.3L3 20l1.2-4.9a8.4 8.4 0 1 1 16.3-3.5Z"
+        />
+        <path
+          d="M8.5 8.5c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4-.1.6.4.8 1.1 1.5 1.9 1.9.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.7.8c.2.1.4.2.4.4 0 .3-.2 1.2-.7 1.6-.5.5-1.2.7-1.9.6-1.1-.2-2.6-.9-4-2.2-1.2-1.1-2-2.5-2.2-3.6-.2-.9.1-1.6.4-2Z"
+        />
+      </svg>
+      WhatsApp
+    </button>
+
+    <dialog id="lightbox" aria-label="Pratinjau gambar galeri">
+      <button class="lightbox-close" type="button" aria-label="Tutup pratinjau">
+        &times;
+      </button>
+      <img class="lightbox-image" alt="" />
+      <p class="lightbox-caption"></p>
+    </dialog>
+
+    <script>
+      const SITE_DATA = {
+        logo: "asset/IMG_8140.PNG",
+        heroImage:
+          "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1100&q=85",
+        locations: [
+          {
+            id: "kbp",
+            name: "Kota Baru Parahyangan (KBP)",
+            phoneDisplay: "+62 811-2880-4466",
+            whatsapp: "6281128804466",
+            mapLink: "https://maps.app.goo.gl/rstcBfwYmrRYqmYt9",
+            // Koordinat lokasi 30Mins Express Clinic dari tautan Google Maps.
+            mapEmbed:
+              "https://www.google.com/maps?q=-6.8682772,107.4676304&z=15&output=embed",
+          },
+          {
+            id: "tebet",
+            name: "Tebet, Jakarta Selatan",
+            phoneDisplay: "+62 811-234-9466",
+            whatsapp: "628112349466",
+            mapLink: "https://maps.app.goo.gl/i9qsrgk6JwqBwHT59",
+            mapEmbed:
+              "https://www.google.com/maps?q=-6.2255527,106.8557954&z=15&output=embed",
+          },
+        ],
+        services: [
+          {
+            title: "Layanan 01",
+            description: "Informasi layanan segera hadir.",
+            icon: "plus",
+          },
+          {
+            title: "Layanan 02",
+            description: "Informasi layanan segera hadir.",
+            icon: "heart",
+          },
+          {
+            title: "Layanan 03",
+            description: "Informasi layanan segera hadir.",
+            icon: "clock",
+          },
+          {
+            title: "Layanan 04",
+            description: "Informasi layanan segera hadir.",
+            icon: "person",
+          },
+          {
+            title: "Layanan 05",
+            description: "Informasi layanan segera hadir.",
+            icon: "shield",
+          },
+          {
+            title: "Layanan 06",
+            description: "Informasi layanan segera hadir.",
+            icon: "clipboard",
+          },
+        ],
+        prices: [
+          {
+            title: "Informasi harga 01",
+            description: "Rincian harga segera hadir.",
+          },
+          {
+            title: "Informasi harga 02",
+            description: "Rincian harga segera hadir.",
+          },
+          {
+            title: "Informasi harga 03",
+            description: "Rincian harga segera hadir.",
+          },
+          {
+            title: "Informasi harga 04",
+            description: "Rincian harga segera hadir.",
+          },
+        ],
+        gallery: [
+          {
+            src: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=960&q=78",
+            alt: "Ruang konsultasi modern",
+            caption: "Ruang konsultasi",
+          },
+          {
+            src: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=700&q=78",
+            alt: "Tenaga medis sedang berkonsultasi",
+            caption: "Konsultasi",
+          },
+          {
+            src: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=700&q=78",
+            alt: "Area pemeriksaan klinik",
+            caption: "Area pemeriksaan",
+          },
+          {
+            src: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=700&q=78",
+            alt: "Suasana fasilitas kesehatan",
+            caption: "Fasilitas klinik",
+          },
+          {
+            src: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=960&q=78",
+            alt: "Ruang klinik yang terang",
+            caption: "Ruang klinik",
+          },
+          {
+            src: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=700&q=78",
+            alt: "Area layanan kesehatan",
+            caption: "Area layanan",
+          },
+        ],
+      };
+
+      const iconMarkup = {
+        plus: '<path d="M12 5v14M5 12h14"/>',
+        heart:
+          '<path d="M20.8 8.7c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"/>',
+        clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+        person:
+          '<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/>',
+        shield:
+          '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/>',
+        clipboard:
+          '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6m-6 4h6m-6 4h3"/>',
+      };
+
+      const escapeHtml = (value) =>
+        String(value).replace(
+          /[&<>"']/g,
+          (character) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[character],
+        );
+
+      document.getElementById("hero-image").src = SITE_DATA.heroImage;
+
+      document.getElementById("services-grid").innerHTML = SITE_DATA.services
+        .map(
+          (service, index) => `
+      <article class="service-card reveal">
+        <span class="service-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+        <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${iconMarkup[service.icon] || iconMarkup.plus}</svg></span>
+        <h3>${escapeHtml(service.title)}</h3>
+        <p>${escapeHtml(service.description)}</p>
+        <span class="pending-label">Informasi segera hadir</span>
+      </article>`,
+        )
+        .join("");
+
+      document.getElementById("prices-grid").innerHTML = SITE_DATA.prices
+        .map(
+          (price, index) => `
+      <article class="price-card reveal">
+        <span class="price-icon" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+        <h3>${escapeHtml(price.title)}</h3>
+        <p>${escapeHtml(price.description)}</p>
+        <div class="price-pending">Harga belum tersedia</div>
+      </article>`,
+        )
+        .join("");
+
+      document.getElementById("locations-grid").innerHTML = SITE_DATA.locations
+        .map(
+          (location) => `
+      <article class="location-card reveal">
+        <iframe class="map-frame" title="Peta lokasi ${escapeHtml(location.name)}" src="${escapeHtml(location.mapEmbed)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="location-info">
+          <h3>${escapeHtml(location.name)}</h3>
+          <p>Temukan lokasi dan petunjuk arah melalui Google Maps.</p>
+          <a class="text-link map-link" href="${escapeHtml(location.mapLink)}" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            Buka di Google Maps <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>`,
+        )
+        .join("");
+
+      document.getElementById("booking-locations").innerHTML =
+        SITE_DATA.locations
+          .map(
+            (location) => `
+      <div class="location-choice">
+        <input type="radio" id="location-${escapeHtml(location.id)}" name="location" value="${escapeHtml(location.id)}" required>
+        <label for="location-${escapeHtml(location.id)}"><span>${escapeHtml(location.name)}</span></label>
+      </div>`,
+          )
+          .join("");
+
+      const serviceSelect = document.getElementById("requested-service");
+      SITE_DATA.services.forEach((service) => {
+        const option = document.createElement("option");
+        option.value = service.title;
+        option.textContent = service.title + " — informasi segera hadir";
+        serviceSelect.append(option);
+      });
+
+      document.getElementById("gallery-grid").innerHTML = SITE_DATA.gallery
+        .map(
+          (image) => `
+      <button class="gallery-item reveal" type="button" aria-label="Lihat gambar: ${escapeHtml(image.caption)}">
+        <img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}" loading="lazy" width="700" height="520">
+        <span class="gallery-caption">${escapeHtml(image.caption)} · contoh visual</span>
+      </button>`,
+        )
+        .join("");
+
+      document.getElementById("footer-locations").innerHTML =
+        SITE_DATA.locations
+          .map(
+            (location) => `
+      <li><strong>${escapeHtml(location.name)}</strong><a href="tel:+${escapeHtml(location.whatsapp)}">${escapeHtml(location.phoneDisplay)}</a></li>`,
+          )
+          .join("");
+
+      const menuButton = document.querySelector(".menu-toggle");
+      const navigation = document.getElementById("primary-navigation");
+      const closeMenu = () => {
+        navigation.classList.remove("is-open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Buka menu navigasi");
+      };
+      menuButton.addEventListener("click", () => {
+        const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+        navigation.classList.toggle("is-open", !isOpen);
+        menuButton.setAttribute("aria-expanded", String(!isOpen));
+        menuButton.setAttribute(
+          "aria-label",
+          isOpen ? "Buka menu navigasi" : "Tutup menu navigasi",
+        );
+      });
+      navigation.addEventListener("click", (event) => {
+        if (event.target.closest("a")) closeMenu();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMenu();
+      });
+
+      const sectionLinks = [...document.querySelectorAll(".nav-links a")];
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            sectionLinks.forEach((link) => {
+              const isActive =
+                link.getAttribute("href") === `#${entry.target.id}`;
+              if (isActive) link.setAttribute("aria-current", "location");
+              else link.removeAttribute("aria-current");
+              link.classList.toggle("active", isActive);
+            });
+          });
+        },
+        { rootMargin: "-30% 0px -60% 0px" },
+      );
+      document
+        .querySelectorAll("main section[id]")
+        .forEach((section) => sectionObserver.observe(section));
+
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((element) => revealObserver.observe(element));
+
+      const contactPanel = document.getElementById("contact-panel");
+      const bookingForm = document.getElementById("booking-form");
+      const statusMessage = document.getElementById("form-status");
+      const selectedLocation = () => {
+        const selection = bookingForm.querySelector(
+          'input[name="location"]:checked',
+        );
+        return SITE_DATA.locations.find(
+          (location) => location.id === selection?.value,
+        );
+      };
+      const showContact = (location) => {
+        contactPanel.replaceChildren();
+        if (!location) {
+          const hint = document.createElement("p");
+          hint.id = "contact-hint";
+          hint.textContent = "Pilih lokasi untuk melihat nomor booking.";
+          contactPanel.append(hint);
+          return;
+        }
+        const hint = document.createElement("p");
+        hint.textContent = `Nomor booking ${location.name}`;
+        const number = document.createElement("a");
+        number.className = "contact-number";
+        number.href = `tel:+${location.whatsapp}`;
+        number.textContent = location.phoneDisplay;
+        const actions = document.createElement("div");
+        actions.className = "contact-actions";
+        const whatsapp = document.createElement("a");
+        whatsapp.className = "btn";
+        whatsapp.href = `https://wa.me/${location.whatsapp}`;
+        whatsapp.target = "_blank";
+        whatsapp.rel = "noopener noreferrer";
+        whatsapp.textContent = "Hubungi via WhatsApp";
+        const phone = document.createElement("a");
+        phone.className = "tel-link";
+        phone.href = `tel:+${location.whatsapp}`;
+        phone.textContent = "Telepon klinik";
+        actions.append(whatsapp, phone);
+        contactPanel.append(hint, number, actions);
+      };
+      bookingForm.addEventListener("change", (event) => {
+        if (event.target.name === "location") {
+          showContact(selectedLocation());
+          document.getElementById("location-error").textContent = "";
+          statusMessage.textContent = "";
+        }
+      });
+
+      const today = new Date();
+      const localToday = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000,
+      )
+        .toISOString()
+        .slice(0, 10);
+      const dateInput = document.getElementById("visit-date");
+      dateInput.min = localToday;
+
+      const errors = {
+        location: document.getElementById("location-error"),
+        name: document.getElementById("name-error"),
+        phone: document.getElementById("phone-error"),
+        date: document.getElementById("date-error"),
+        time: document.getElementById("time-error"),
+      };
+      const clearErrors = () => {
+        Object.values(errors).forEach((element) => {
+          element.textContent = "";
+        });
+        bookingForm
+          .querySelectorAll('[aria-invalid="true"]')
+          .forEach((element) => element.removeAttribute("aria-invalid"));
+      };
+      const setError = (field, message, input) => {
+        errors[field].textContent = message;
+        if (input) input.setAttribute("aria-invalid", "true");
+      };
+      bookingForm.addEventListener("input", (event) => {
+        const input = event.target;
+        if (input.name === "name" && input.value.trim())
+          errors.name.textContent = "";
+        if (input.name === "phone" && input.value.trim())
+          errors.phone.textContent = "";
+        if (input.name === "date" && input.value) errors.date.textContent = "";
+        if (input.name === "time" && input.value) errors.time.textContent = "";
+        input.removeAttribute("aria-invalid");
+        statusMessage.textContent = "";
+      });
+      bookingForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        clearErrors();
+        statusMessage.textContent = "";
+        const location = selectedLocation();
+        const nameInput = document.getElementById("patient-name");
+        const phoneInput = document.getElementById("patient-phone");
+        const timeInput = document.getElementById("visit-time");
+        const name = nameInput.value.trim();
+        const phone = phoneInput.value.trim();
+        const date = dateInput.value;
+        const time = timeInput.value;
+        let firstInvalid = null;
+
+        const invalid = (field, message, input) => {
+          setError(field, message, input);
+          if (!firstInvalid && input) firstInvalid = input;
+        };
+        if (!location) {
+          errors.location.textContent =
+            "Silakan pilih lokasi klinik terlebih dahulu.";
+          firstInvalid = bookingForm.querySelector('input[name="location"]');
+        }
+        if (!name) invalid("name", "Nama lengkap wajib diisi.", nameInput);
+        const phoneDigits = phone.replace(/\D/g, "");
+        if (!phone) invalid("phone", "Nomor WhatsApp wajib diisi.", phoneInput);
+        else if (
+          !/^\+?[\d\s().-]+$/.test(phone) ||
+          phoneDigits.length < 8 ||
+          phoneDigits.length > 15
+        ) {
+          invalid(
+            "phone",
+            "Periksa kembali nomor WhatsApp (8–15 angka).",
+            phoneInput,
+          );
+        }
+        if (!date)
+          invalid("date", "Tanggal kunjungan wajib dipilih.", dateInput);
+        else if (date < localToday)
+          invalid(
+            "date",
+            "Tanggal kunjungan tidak boleh sebelum hari ini.",
+            dateInput,
+          );
+        if (!time) invalid("time", "Jam kunjungan wajib dipilih.", timeInput);
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        const service = serviceSelect.value || "Belum ditentukan";
+        const notes =
+          document.getElementById("visit-notes").value.trim() || "Tidak ada";
+        const message = [
+          "Halo 30Mins Express Clinic, saya ingin mengajukan booking kunjungan.",
+          "",
+          `Lokasi: ${location.name}`,
+          `Nama: ${name}`,
+          `Nomor WhatsApp pasien: ${phone}`,
+          `Tanggal kunjungan: ${date}`,
+          `Jam kunjungan: ${time}`,
+          `Layanan yang diinginkan: ${service}`,
+          `Catatan/keluhan: ${notes}`,
+        ].join("\n");
+        const whatsappUrl = `https://wa.me/${location.whatsapp}?text=${encodeURIComponent(message)}`;
+        statusMessage.textContent =
+          "Ringkasan booking siap dikirim. Silakan lanjutkan melalui WhatsApp.";
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      });
+
+      document
+        .getElementById("floating-whatsapp")
+        .addEventListener("click", () => {
+          const location = selectedLocation();
+          if (!location) {
+            document
+              .getElementById("booking")
+              .scrollIntoView({ behavior: "smooth" });
+            window.setTimeout(
+              () => bookingForm.querySelector('input[name="location"]').focus(),
+              450,
+            );
+            statusMessage.textContent =
+              "Pilih lokasi klinik untuk melihat nomor WhatsApp yang sesuai.";
+            return;
+          }
+          window.open(
+            `https://wa.me/${location.whatsapp}`,
+            "_blank",
+            "noopener,noreferrer",
+          );
+        });
+
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImage = lightbox.querySelector(".lightbox-image");
+      const lightboxCaption = lightbox.querySelector(".lightbox-caption");
+      document
+        .getElementById("gallery-grid")
+        .addEventListener("click", (event) => {
+          const button = event.target.closest(".gallery-item");
+          if (!button) return;
+          const image = button.querySelector("img");
+          lightboxImage.src = image.src;
+          lightboxImage.alt = image.alt;
+          lightboxCaption.textContent =
+            button.querySelector(".gallery-caption").textContent;
+          lightbox.showModal();
+        });
+      lightbox
+        .querySelector(".lightbox-close")
+        .addEventListener("click", () => lightbox.close());
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) lightbox.close();
+      });
+    </script>
+  </body>
+</html>
